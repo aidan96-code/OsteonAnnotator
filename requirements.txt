@@ -1,0 +1,4 @@
+Flask
+shapely
+Pillow
+numpy

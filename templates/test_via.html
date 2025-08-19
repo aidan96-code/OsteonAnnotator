@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ mode|capitalize }} Annotation Test</title>
+  <!-- bootstrap CSS and icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    rel="stylesheet"
+  >
+  <!-- custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="d-flex flex-column min-vh-100" data-mode="{{ mode }}" data-image="{{ image }}">
+
+  <!-- navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="{{ url_for('home') }}">
+        <i class="bi bi-house-door-fill"></i> Home
+      </a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNav"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('training') }}">Training</a></li>
+          <li class="nav-item"><a class="nav-link active" href="{{ url_for('test_intro') }}">Test</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('annotate') }}">Annotate</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- header Card -->
+  <header class="container my-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-warning text-dark d-flex align-items-center flex-wrap gap-2"">
+        <button
+          type="button"
+          class="btn btn-outline-secondary btn-sm"
+          onclick="window.history.back();"
+        >
+          ← Back
+        </button>
+        <h5 class="mb-0 flex-fill">{{ mode|capitalize }} Mode</h5>
+        <button id="beginTest" class="btn btn-primary btn-sm">
+          <i class="bi bi-play-fill"></i> Begin Test
+        </button>
+        <button id="toggleFS" class="btn btn-secondary btn-sm">
+          <i class="bi bi-arrows-fullscreen"></i> Fullscreen
+        </button>
+        <button
+          class="btn btn-info btn-sm"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#instrCanvas"
+          aria-controls="instrCanvas"
+        >
+          <i class="bi bi-info-circle"></i> Instructions
+        </button>
+        <a
+          href="{{ url_for('training') }}"
+          class="btn btn-outline-info btn-sm"
+          target="_blank" rel="noopener"
+        >
+          <i class="bi bi-book"></i> Help
+        </a>
+      </div>
+      <div class="card-body">
+        <p class="mb-0">
+          Load <strong>{{ image }}</strong> into VIA (“program folder\static\test_images”), draw with the polyline tool, add attributes,
+          export CSV, then upload & submit below.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIA Iframe -->
+  <main class="container flex-fill mb-4">
+    <div class="ratio ratio-16x9 shadow-sm rounded">
+      <iframe
+        id="viaFrame"
+        src="{{ url_for('static', filename='via/html/index.html') }}"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </main>
+
+  <!-- controls card -->
+  <div class="container mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <label for="csvFile" class="form-label">Upload VIA‑exported CSV</label>
+        <input
+          type="file"
+          id="csvFile"
+          class="form-control mb-3"
+          accept=".csv"
+          disabled
+        >
+        <button id="submitBtn" class="btn btn-success w-100" disabled>
+          <i class="bi bi-upload"></i> Submit Annotations
+        </button>
+        <p id="result" class="mt-3 fw-bold"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- instructions sidebar -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="instrCanvas" aria-labelledby="instrCanvasLabel">
+    <div class="offcanvas-header">
+      <h5 id="instrCanvasLabel"><i class="bi bi-list-check"></i> Annotation Steps</h5>
+      <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ol class="ps-3">
+              <li>Click Add Files in VIA and load your sample image.</li>
+              <li>Click “Begin Test” (on the test page) to start your timer.</li>
+              <li>Select the Polyline tool.</li>
+              <li>Trace the osteon boundary; double‐click to finish.</li>
+              <li>Annotate each osteon in turn.</li>
+              <li>Open the Attribute Editor and set “name of new attribute → type” press create. Then "anchor → spatial region in an image" and "Input Type → Select" and "Options → osteon".</li>
+              <li>Click on your annotations you have done and on the drop down menu choose osteon.</li>
+              <li>Once done, export via file icon.</li>
+              <li>Upload your CSV with browse button on bottom of page and press submit.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer class="bg-white text-center py-3 mt-auto shadow-sm">
+    <div class="container">
+      <small class="text-muted">&copy; {{ current_year }} Osteon Annotation Platform</small>
+    </div>
+  </footer>
+
+  <!-- bootstrap JS bundle -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+  ></script>
+
+  <script>
+    // fullscreen toggle
+    document.getElementById('toggleFS').addEventListener('click', () => {
+      const viaFrame = document.getElementById('viaFrame');
+      if (!document.fullscreenElement) {
+        viaFrame.requestFullscreen().catch(console.error);
+      } else {
+        document.exitFullscreen();
+      }
+    });
+    document.addEventListener('fullscreenchange', () => {
+      const btn = document.getElementById('toggleFS');
+      btn.innerHTML = document.fullscreenElement
+        ? '<i class="bi bi-fullscreen-exit"></i> Exit Fullscreen'
+        : '<i class="bi bi-arrows-fullscreen"></i> Fullscreen';
+    });
+  </script>
+
+  <!-- my JS file -->
+  <script src="{{ url_for('static', filename='js/test_via.js') }}"></script>
+    
+</body>
+</html>

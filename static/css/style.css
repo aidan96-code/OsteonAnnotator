@@ -1,0 +1,44 @@
+/* hero background and overlay */
+.hero {
+  background: 
+    linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+    url('/static/home/hero_bg.jpg') center/cover no-repeat;
+  height: 75vh;
+}
+
+/* fade in animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  opacity: 0;
+  animation: fadeIn 1s forwards;
+}
+.delay-1 { animation-delay: 0.5s; }
+.delay-2 { animation-delay: 1s; }
+
+/* feature cards hover effect */
+.feature-card {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* icon styling */
+.feature-icon {
+  font-size: 3rem;
+}
+
+/* ensure navbar sits on top */
+nav.position-absolute {
+  background: transparent;
+  z-index: 100;
+}
+
+/* smooth scroll to features */
+html {
+  scroll-behavior: smooth;
+}

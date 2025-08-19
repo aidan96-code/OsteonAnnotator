@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Osteon Annotation Training</title>
+  <!-- bootstrap CSS and icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    rel="stylesheet"
+  >
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+
+    <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+/>
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+  <!-- navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="{{ url_for('home') }}">
+        <i class="bi bi-house-door-fill"></i> Home
+      </a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNav"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="{{ url_for('training') }}">Training</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('test_intro') }}">Test</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('annotate') }}">Annotate</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- header banner -->
+  <header class="bg text-white text-center py-5 mb-4" style="background-color: #1d537cff;">
+    <div class="container">
+      <h1 class="display-5 mb-2"><i class="fa-solid fa-lg fa-book-open" style="color: #ffffffff;"></i> Osteon Annotation Training</h1>
+      <p class="lead mb-0">Learn about osteons, master VIA, and practice before the tests.</p>
+    </div>
+  </header>
+
+  <!-- content sections -->
+  <main class="container flex-fill mb-5">
+    <div class="row gy-4">
+
+      <!-- osteon basics -->
+      <div class="col-12">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5><i class="fa-solid fa-lightbulb fa-lg" style="color: #74C0FC;"></i> What Is an Osteon?</h5>
+            <p>
+              An <strong>osteon</strong> (Haversian system) is the functional unit of compact bone:
+              concentric lamellae wrapped around a central
+              <a href="#" data-bs-toggle="modal" data-bs-target="#canalModal">
+                Haversian canal
+              </a>.
+              The canal contains blood vessels and nerves.
+            </p>
+            <img
+              src="{{ url_for('static', filename='training/osteon_example.jpg') }}"
+              class="img-fluid rounded border"
+              alt="Osteon diagram"
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- primary vs secondary -->
+      <div class="col-12">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5><i class="fa-solid fa-right-left fa-lg" style="color: #74C0FC;"></i> Primary vs. Secondary Osteons</h5>
+            <p>
+              <strong>Primary osteons</strong> form during bone development and lack a visible
+              cement line. <strong>Secondary osteons</strong> arise when old bone is replaced—
+              you’ll see a distinct
+              <a href="#" data-bs-toggle="modal" data-bs-target="#cementLineModal">
+                cement line
+              </a>. Secondary osteons are what we are looking to annotate.
+            </p>
+            <div class="row g-3 text-center">
+              <div class="col-md-6">
+                <img
+                  src="{{ url_for('static', filename='training/primary_osteon.jpg') }}"
+                  class="img-fluid rounded"
+                  alt="Primary osteon"
+                >
+                <p class="mt-2"><small class="text-muted">Primary osteon</small></p>
+              </div>
+              <div class="col-md-6">
+                <img
+                  src="{{ url_for('static', filename='training/secondary_osteon.jpg') }}"
+                  class="img-fluid rounded"
+                  alt="Secondary osteon"
+                >
+                <p class="mt-2"><small class="text-muted">Secondary osteon</small></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- how to use VIA -->
+      <div class="col-12">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5><i class="fa-solid fa-pen-to-square fa-lg" style="color: #74C0FC;"></i> How to Use VIA</h5>
+            <ol class="ps-3">
+              <li>Click <a href="#" data-bs-toggle="modal" data-bs-target="#openModal">Add Files</a> in VIA and load your sample image.</li>
+              <li>Click “Begin Test” (on the test page) to start your timer.</li>
+              <li>Select the <a href="#" data-bs-toggle="modal" data-bs-target="#polyModal">Polyline tool</a>.</li>
+              <li>Trace the osteon boundary; double‐click to finish.</li>
+              <li>Annotate each osteon in turn.</li>
+              <li>Open the <a href="#" data-bs-toggle="modal" data-bs-target="#attributeModal">Attribute Editor</a> and set “name of new attribute → type” press create. Then "anchor → spatial region in an image" and "Input Type → Select" and "Options → osteon".</li>
+              <li>Click on each osteon annotations you have done and on the drop down menu choose osteon.</li>
+              <li>Once done, export via <a href="#" data-bs-toggle="modal" data-bs-target="#exportModal">file icon</a>.</li>
+              <li>Upload your CSV with browse button on bottom of page and press submit.</li>
+            </ol>
+            <div class="ratio ratio-16x9 mt-3">
+              <!-- youtube vid -->
+              <iframe
+                src="https://www.youtube.com/embed/8ZHizQIUSaY "
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- practice exercises -->
+      <div class="col-12">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5><i class="fa-solid fa-clipboard-question fa-lg" style="color: #74C0FC;"></i> Practice Exercises</h5>
+            <p>Warm up on simple shapes:</p>
+            <div class="list-group">
+              <a href="{{ url_for('test', mode='practice1') }}"
+                 class="list-group-item list-group-item-action">
+                <i class="bi bi-circle-fill me-2"></i> Single Concentric Circle
+              </a>
+              <a href="{{ url_for('test', mode='practice2') }}"
+                 class="list-group-item list-group-item-action">
+                <i class="bi bi-circle-half me-2"></i> Two Overlapping Circles
+              </a>
+              <a href="{{ url_for('test', mode='practice3') }}"
+                 class="list-group-item list-group-item-action">
+                <i class="bi bi-image me-2"></i> Real Osteon Micrograph
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modals -->
+  <!-- Haversian canal modal -->
+  <div class="modal fade" id="canalModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Haversian Canal</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img
+            src="{{ url_for('static', filename='training/haversian_canal.jpg') }}"
+            class="img-fluid rounded mb-2"
+            alt="Haversian canal"
+          >
+          <p class="small text-muted">
+            The central channel containing blood vessels and nerves.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- cement line modal -->
+  <div class="modal fade" id="cementLineModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Cement Line</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img
+            src="{{ url_for('static', filename='training/cement_line.jpg') }}"
+            class="img-fluid rounded mb-2"
+            alt="Cement line"
+          >
+          <p class="small text-muted">
+            Boundary marking where new lamellae replace old bone in secondary osteons.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- open file modal -->
+  <div class="modal fade" id="openModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Add Files</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img
+            src="{{ url_for('static', filename='training/open.png') }}"
+            class="img-fluid rounded mb-2"
+            alt="Add Files"
+          >
+          <p class="small text-muted">
+            Use this to load your target image into VIA.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- polyline modal -->
+  <div class="modal fade" id="polyModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Polyline Tool</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img
+            src="{{ url_for('static', filename='training/poly.png') }}"
+            class="img-fluid rounded mb-2"
+            alt="Polyline"
+          >
+          <p class="small text-muted">
+            Click to trace around the osteon boundary.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- attribute editor modal -->
+  <div class="modal fade" id="attributeModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Attribute Editor</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img
+            src="{{ url_for('static', filename='training/attribute.png') }}"
+            class="img-fluid rounded mb-2"
+            alt="Attribute Editor"
+          >
+          <p class="small text-muted">
+            Define “type → osteon” for each region.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- export modal -->
+  <div class="modal fade" id="exportModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Export Annotations</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img
+            src="{{ url_for('static', filename='training/export.png') }}"
+            class="img-fluid rounded mb-2"
+            alt="Export"
+          >
+          <p class="small text-muted">
+            Choose CSV format to export.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CSV modal -->
+  <div class="modal fade" id="csvModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">CSV Export</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img
+            src="{{ url_for('static', filename='training/csv.png') }}"
+            class="img-fluid rounded mb-2"
+            alt="CSV"
+          >
+          <p class="small text-muted">
+            Save and then upload this file.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+  ></script>
+</body>
+</html>
