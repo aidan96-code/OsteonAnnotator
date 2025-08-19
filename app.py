@@ -2,7 +2,7 @@ from flask import (Flask, render_template, redirect, request, flash, url_for, js
 import os, csv, io, time, sys
 from PIL import Image, ImageDraw
 import numpy as np
-from functools import wraps 
+from functools import wraps
 
 # PyInstaller parts removed to clean up code and make easier to read
 
