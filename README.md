@@ -1,1 +1,1 @@
-Github was not used for the creation of the app, however, a repo was created for submission so that files could be easily seen
+This is a repo so that i can continue work on this project away from my university login
